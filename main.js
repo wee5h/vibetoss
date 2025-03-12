@@ -42,7 +42,7 @@ export function updateFanPosition() {
     }
 }
 
-// --- Mouse Controls ---
+// --- Mouse and Touch Controls ---
 let startX, startY;
 let fanInfluenceStart = -1;
 let fanInfluenceEnd = -3;
@@ -51,32 +51,60 @@ let fanXStart = 3;
 
 let isGamePaused = false;
 
-document.addEventListener('mousedown', (event) => {
+// Helper function to normalize mouse/touch event coordinates
+function getEventPosition(event) {
+    let clientX, clientY;
+    if (event.type.includes('touch')) {
+        const touch = event.touches[0] || event.changedTouches[0];
+        clientX = touch.clientX;
+        clientY = touch.clientY;
+    } else {
+        clientX = event.clientX;
+        clientY = event.clientY;
+    }
+    return { clientX, clientY };
+}
+
+// Mouse Down / Touch Start
+function onStart(event) {
     if (!isBallMoving.value && !isGamePaused) {
         isDragging.value = true;
-        startX = event.clientX;
-        startY = event.clientY;
+        const { clientX, clientY } = getEventPosition(event);
+        startX = clientX;
+        startY = clientY;
+        // Prevent default behavior for touch events to avoid scrolling
+        if (event.type === 'touchstart') {
+            event.preventDefault();
+        }
     }
-});
+}
 
-document.addEventListener('mousemove', (event) => {
+// Mouse Move / Touch Move
+function onMove(event) {
     if (isDragging.value && !isBallMoving.value && !isGamePaused) {
-        const mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-        const mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        const { clientX, clientY } = getEventPosition(event);
+        const mouseX = (clientX / window.innerWidth) * 2 - 1;
+        const mouseY = -(clientY / window.innerHeight) * 2 + 1;
         const vector = new THREE.Vector3(mouseX, mouseY, 0.5).unproject(camera);
         const dir = vector.sub(camera.position).normalize();
         const distance = -camera.position.z / dir.z;
         const pos = camera.position.clone().add(dir.multiplyScalar(distance));
         paperBall.position.x = pos.x;
         paperBall.position.y = Math.max(ballRadius, pos.y);
+        // Prevent default behavior for touch events to avoid scrolling
+        if (event.type === 'touchmove') {
+            event.preventDefault();
+        }
     }
-});
+}
 
-document.addEventListener('mouseup', (event) => {
+// Mouse Up / Touch End
+function onEnd(event) {
     if (isDragging.value && !isGamePaused) {
         isDragging.value = false;
-        const dx = event.clientX - startX;
-        const dy = event.clientY - startY;
+        const { clientX, clientY } = getEventPosition(event);
+        const dx = clientX - startX;
+        const dy = clientY - startY;
         const distance = Math.sqrt(dx * dx + dy * dy);
         if (distance > 5) {
             isBallMoving.value = true;
@@ -85,15 +113,29 @@ document.addEventListener('mouseup', (event) => {
             isInsideTrashCan.value = false;
             velocity.set(dx * 0.0003, -dy * 0.0003, -distance * 0.0003);
         }
+        // Prevent default behavior for touch events to avoid unintended interactions
+        if (event.type === 'touchend') {
+            event.preventDefault();
+        }
     }
-});
+}
+
+// Add Mouse Event Listeners
+document.addEventListener('mousedown', onStart);
+document.addEventListener('mousemove', onMove);
+document.addEventListener('mouseup', onEnd);
+
+// Add Touch Event Listeners
+document.addEventListener('touchstart', onStart);
+document.addEventListener('touchmove', onMove);
+document.addEventListener('touchend', onEnd);
 
 // --- Ball Update Logic ---
 function updateBall() {
     if (isBallMoving.value && !isGamePaused) {
         if (bounceCount.value > 5 || (Date.now() - lastBounceTime.value > 3000 && velocity.length() < 0.01 && !isInsideTrashCan.value)) {
             if (gameMode.value === 'hard') {
-                if(score.value > 0){
+                if (score.value > 0) {
                     updateHighScore();
                     showGameOverMenu();
                 }
@@ -103,9 +145,9 @@ function updateBall() {
                 resetBall();
             } else if (gameMode.value === 'easy') {
                 resetBall(); // Attempts decremented in resetBall only on miss
-                if (score.value > 0){
+                if (score.value > 0) {
                     attempts.value -= 1;
-                    console.log(attempts.value)
+                    console.log(attempts.value);
                     if (attempts.value <= 0) {
                         updateHighScore();
                         showGameOverMenu();
