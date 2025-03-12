@@ -1,0 +1,220 @@
+/* Reset default body styles to remove margins and hide overflow */
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Ensure canvas fills the entire viewport */
+canvas {
+    width: 100%;
+    height: 100vh;
+}
+
+/* Game info panel at the top center */
+#game-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(50, 50, 50, 0.7);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    color: white;
+    font-family: 'Fredoka One', sans-serif;
+}
+
+/* Flex containers for score and fan info */
+#score-container, #fan-container {
+    display: flex;
+    align-items: center;
+}
+
+/* Large score display */
+#score-value {
+    font-size: 48px;
+}
+
+/* Fan direction arrow */
+#fan-direction-arrow {
+    font-size: 36px;
+    margin-right: 10px;
+}
+
+/* Fan speed bar container */
+#fan-speed-bar {
+    width: 150px;
+    height: 15px;
+    background-color: #ccc;
+    position: relative;
+    display: inline-block;
+}
+
+/* Fan speed fill indicator */
+#fan-speed-fill {
+    height: 100%;
+    background-color: green;
+    width: 0;
+}
+
+/* UI buttons container on the right, centered vertically */
+#ui-buttons {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Individual UI button styles */
+.ui-button {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(50, 50, 50, 0.7);
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 24px;
+    transition: background-color 0.3s;
+}
+
+/* Ensure button images fit nicely */
+.ui-button img {
+    max-width: 70%;
+    max-height: 70%;
+    object-fit: contain;
+}
+
+/* Hover effect for buttons */
+.ui-button:hover {
+    background-color: rgba(160, 160, 160, 0.7);
+}
+
+/* Help popup styling, centered on screen */
+#help-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(50, 50, 50, 0.8);
+    padding: 20px;
+    color: white;
+    font-family: 'Fredoka One', sans-serif;
+    width: 300px;
+    text-align: center;
+    display: none; /* Hidden by default */
+}
+
+/* Start Menu Styling */
+#start-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(50, 50, 50, 0.8);
+    padding: 30px;
+    color: white;
+    font-family: 'Fredoka One', sans-serif;
+    width: 400px;
+    text-align: center;
+    display: block; /* Visible by default */
+}
+
+#start-menu h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.menu-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mode-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mode-buttons button {
+    background-color: rgba(160, 160, 160, 0.7);
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.mode-buttons button:hover {
+    background-color: rgba(200, 200, 200, 0.7);
+}
+
+.high-scores {
+    text-align: left;
+}
+
+.high-scores h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.high-scores p {
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+/* Game Over Menu Styling */
+#game-over-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(50, 50, 50, 0.8);
+    padding: 30px;
+    color: white;
+    font-family: 'Fredoka One', sans-serif;
+    width: 300px;
+    text-align: center;
+    display: none; /* Hidden by default */
+}
+
+#game-over-menu h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+#game-over-menu p {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#game-over-menu button {
+    background-color: rgba(160, 160, 160, 0.7);
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 0 10px;
+    transition: background-color 0.3s;
+}
+
+#game-over-menu button:hover {
+    background-color: rgba(200, 200, 200, 0.7);
+}

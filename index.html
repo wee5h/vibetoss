@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Toss</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-info">
+        <div id="score-container">
+            <span id="score-value">0</span>
+        </div>
+        <div id="fan-container">
+            <span id="fan-direction-arrow">←</span>
+            <div id="fan-speed-bar"><div id="fan-speed-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="ui-buttons">
+        <div id="menu-button" class="ui-button"><img src="menu.png"></div>
+        <div id="ball-color" class="ui-button">🎨</div>
+        <div id="x-link" class="ui-button"><img src="x-logo.png"></div>
+        <div id="mute" class="ui-button">🔇</div>
+        <div id="help" class="ui-button">❓</div>
+    </div>
+
+    <div id="help-popup">
+        <h1>Help</h1>
+        <h3>Modes</h3>
+        <p>Easy mode gives you three attempts to make the ball in.</p>
+        <p>Hard mode gives you only one attempt to make the ball in.</p>
+
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu">
+        <h1>Vibe Toss</h1>
+        <div class="menu-content">
+            <div class="mode-buttons">
+                <button id="hard-mode">Hard Mode</button>
+                <button id="easy-mode">Easy Mode</button>
+            </div>
+            <div class="high-scores">
+                <h2>High Scores</h2>
+                <p>Hard Mode: <span id="high-score-hard">0</span></p>
+                <p>Easy Mode: <span id="high-score-easy">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Menu -->
+    <div id="game-over-menu">
+        <h1>You lost!</h1>
+        <p>High Score: <span id="game-over-high-score">0</span></p>
+        <button id="game-over-menu-button">Menu</button>
+        <button id="game-over-replay-button">Replay</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.134.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
